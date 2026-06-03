@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+
+# Forzar HTTPS (compatible con InfinityFree)
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Bloquear acceso directo a archivos sensibles
+<FilesMatch "\.(sql|env|log|bak|sh|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloquear acceso directo a carpetas del backend
+RedirectMatch 403 ^/modelo/.*$
+RedirectMatch 403 ^/includes/.*$
+RedirectMatch 403 ^/BD/.*$
